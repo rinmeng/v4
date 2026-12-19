@@ -1,4 +1,4 @@
-import Logo from '@/components/Logo'
+import RmMark from '@/components/RmMark'
 import web8th from '@/assets/logo_white_svg_600px.svg'
 import {
   Card,
@@ -21,7 +21,7 @@ export default function Footer() {
         <CardHeader>
           <CardTitle className='flex justify-center items-center gap-2'>
             &copy; {getYear()} rin meng
-            <Logo className='mx-1 w-12' />
+            <RmMark className='h-8 w-auto' />
           </CardTitle>
           <CardDescription className='text-lg'></CardDescription>
         </CardHeader>
