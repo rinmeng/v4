@@ -1,4 +1,4 @@
-import rmlogo from '@/assets/rmlogov2.png'
+import Logo from '@/components/Logo'
 import web8th from '@/assets/logo_white_svg_600px.svg'
 import {
   Card,
@@ -21,13 +21,7 @@ export default function Footer() {
         <CardHeader>
           <CardTitle className='flex justify-center items-center gap-2'>
             &copy; {getYear()} rin meng
-            <span>
-              <Image
-                src={rmlogo}
-                alt='rmlogo'
-                className='w-12 h-auto mx-1 not-dark:invert-100'
-              />
-            </span>
+            <Logo className='mx-1 w-12' />
           </CardTitle>
           <CardDescription className='text-lg'></CardDescription>
         </CardHeader>

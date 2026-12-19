@@ -16,7 +16,12 @@ import { Separator } from '@/components/ui/separator'
 import Tools from '@/components/Tools'
 import Footer from '@/components/Footer'
 import ProjectsFragment from '@/components/ProjectsFragment'
-import { AnimatePresence, motion, type Variants } from 'motion/react'
+import {
+  AnimatePresence,
+  motion,
+  MotionConfig,
+  type Variants,
+} from 'motion/react'
 
 // Animation configuration - adjust these to control timing
 const CONFIG = {
@@ -144,8 +149,7 @@ const Home: React.FC = () => {
         >
           <Card
             className='flex flex-col justify-center backdrop-blur-md gap-4 md:gap-6
-          bg-white/30 dark:bg-black/30 border border-white/20
-           dark:border-white/10 shadow-lg mx-4 max-w-[calc(100vw-2rem)] min-w-0 xl:min-w-4xl'
+          bg-background/85 dark:bg-background/30 border shadow-lg mx-4 max-w-[calc(100vw-2rem)] min-w-0 xl:min-w-4xl'
           >
             <CardContent>
               <CardHeader>
@@ -154,7 +158,9 @@ const Home: React.FC = () => {
                     hi! i&apos;m <span>rin</span> and i like{' '}
                   </div>
                   <div className='text-2xl sm:text-3xl md:text-4xl xl:text-5xl font-bold text-center w-full font-heading'>
-                    <AnimatedText />
+                    <MotionConfig reducedMotion='user'>
+                      <AnimatedText />
+                    </MotionConfig>
                   </div>
                 </div>
               </CardHeader>

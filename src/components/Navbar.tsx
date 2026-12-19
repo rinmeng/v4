@@ -16,24 +16,23 @@ import githublogo from '@/assets/icons/githublogo.png'
 import instagramlogo from '@/assets/icons/instagramlogo.png'
 import linkedinlogo from '@/assets/icons/linkedinlogo.png'
 import maillogo from '@/assets/icons/maillogo.png'
-import rmlogo from '@/assets/rmlogov2.png'
+import Logo from '@/components/Logo'
 import IconLink from '@/components/IconLink'
-import Image from 'next/image'
 
 // Theme Toggle Button component
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
 
   return (
-    <div
-      role='button'
-      className='p-2 outline rounded-xl flex'
+    <Button
+      variant='outline'
+      size='icon-lg'
       onClick={() => setTheme(resolvedTheme === 'light' ? 'dark' : 'light')}
     >
       <SunIcon className='h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0' />
       <MoonIcon className='absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100' />
       <span className='sr-only'>Toggle theme</span>
-    </div>
+    </Button>
   )
 }
 
@@ -73,13 +72,7 @@ export default function Navbar() {
           <div className='w-full flex justify-between items-center py-4 px-2 lg:px-4'>
             {/* Logo */}
             <Link href='/'>
-              <Image
-                src={rmlogo}
-                alt='KDT Logo'
-                className='w-16 h-auto dark:invert-0 not-dark:invert-100 ml-4'
-                width={64}
-                priority
-              />
+              <Logo className='ml-4 w-16' />
             </Link>
 
             <div>
@@ -118,13 +111,7 @@ export default function Navbar() {
                   <SheetContent side='right'>
                     <SheetHeader className='flex items-center pt-8'>
                       <SheetTitle>
-                        <Image
-                          src={rmlogo}
-                          alt='RM Logo'
-                          className='w-28 h-auto mx-auto dark:invert-0 not-dark:invert-100'
-                          width={112}
-                          priority
-                        />
+                        <Logo className='mx-auto w-28' />
                       </SheetTitle>
                     </SheetHeader>
                     <div className='flex flex-col items-center justify-center space-y-4 text-xl w-1/2 mx-auto'>

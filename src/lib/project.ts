@@ -41,10 +41,45 @@ import COSC416 from '@/assets/projects/COSC416.png'
 import SEAC from '@/assets/projects/SEAC.png'
 import NSSS from '@/assets/projects/NSSS.png'
 
+export interface Stack {
+  name: string
+  logo: StaticImageData
+  mono?: boolean // white logo, inverted in light mode
+}
+
+const Vite: Stack = { name: 'Vite', logo: ViteLogo }
+const React: Stack = { name: 'React', logo: ReactLogo }
+const TailwindCSS: Stack = { name: 'Tailwind CSS', logo: TailwindCSSLogo }
+const Express: Stack = { name: 'Express', logo: ExpressLogo, mono: true }
+const ShadCNUI: Stack = { name: 'shadcn/ui', logo: ShadCNUILogo, mono: true }
+const Docker: Stack = { name: 'Docker', logo: DockerLogo }
+const NodeJS: Stack = { name: 'Node.js', logo: NodeJSLogo }
+const HTML5: Stack = { name: 'HTML5', logo: HTML5Logo }
+const CSS3: Stack = { name: 'CSS3', logo: CSS3Logo }
+const Git: Stack = { name: 'Git', logo: GitLogo }
+const PostgreSQL: Stack = { name: 'PostgreSQL', logo: PostgreSQLLogo }
+const JavaScript: Stack = { name: 'JavaScript', logo: JavaScriptLogo }
+const TypeScript: Stack = { name: 'TypeScript', logo: TypeScriptLogo }
+const Vercel: Stack = { name: 'Vercel', logo: VercelLogo, mono: true }
+const Supabase: Stack = { name: 'Supabase', logo: SupabaseLogo }
+const Java: Stack = { name: 'Java', logo: JavaLogo }
+const AndroidStudio: Stack = {
+  name: 'Android Studio',
+  logo: AndroidStudioLogo,
+  mono: true,
+}
+const Firebase: Stack = { name: 'Firebase', logo: FirebaseLogo }
+const GitHub: Stack = { name: 'GitHub', logo: GitHubLogo, mono: true }
+const MySQL: Stack = { name: 'MySQL', logo: MySQLLogo, mono: true }
+const CSharp: Stack = { name: 'C#', logo: CSharpLogo }
+const Unity: Stack = { name: 'Unity', logo: UnityLogo, mono: true }
+const NextJS: Stack = { name: 'Next.js', logo: NextJSLogo, mono: true }
+
 export interface ProjectFragmentProps {
   title: string
-  stacks?: string[]
+  stacks?: Stack[]
   images: StaticImageData[]
+  summary: string
   description: string
   link?: string
   github_link?: string
@@ -54,88 +89,83 @@ export const projects: ProjectFragmentProps[] = [
   {
     title: 'Tseng Photo',
     images: [tsengphoto, tsengphoto_2, tsengphoto_3, tsengphoto_4],
-    description: `A professional photography portfolio and booking website built for a real client, 
-        migrated from Squarespace to a fully custom solution — cutting annual costs by 88%, 
-        from $280 to $35/year (the $35 being solely the domain). Every layer of the stack 
-        was deliberately chosen to maximize free tiers: Vercel for hosting, Supabase for 
-        the database, UploadThing for file storage, and a custom Google Drive image proxy 
-        to avoid paid storage entirely. Engineered a dual-source image pipeline organized 
-        into a group → collection → image hierarchy, along with a compression pipeline 
-        that normalizes all uploads to WebP. Built a custom image component that gracefully 
-        handles Vercel's image transformation quota limits — pre-fetching to detect a 402 
-        response and falling back to an unoptimized <img> tag so images always render. 
-        The project involved close, iterative collaboration with the client through multiple 
-        rounds of design consultation and requirement refinement.`,
+    summary:
+      'Portfolio and booking site for a photographer. Moving it off Squarespace cut the yearly cost from $280 to $35.',
+    description: `A photography portfolio and booking site for a real client. It used to run on Squarespace for $280 a year. Now it costs $35, and that's only the domain.
+
+I picked every part of the stack for its free tier: Vercel for hosting, Supabase for the database, UploadThing for files, and a Google Drive image proxy I wrote so we never pay for storage. Photos come from two sources and are sorted into groups, then collections, then images, and every upload gets compressed to WebP.
+
+Vercel caps image transformations, so I built an image component that checks for a 402 first and falls back to a plain <img> tag. The photos load even when the quota runs out.
+
+The client and I went through several rounds of design and requirements together.`,
     link: 'https://tsengphoto.ca',
     github_link: 'https://github.com/rinmeng/tsengphoto',
     stacks: [
-      NextJSLogo,
-      SupabaseLogo,
-      VercelLogo,
-      ShadCNUILogo,
-      TailwindCSSLogo,
-      TypeScriptLogo,
-      PostgreSQLLogo,
+      NextJS,
+      Supabase,
+      Vercel,
+      ShadCNUI,
+      TailwindCSS,
+      TypeScript,
+      PostgreSQL,
     ],
   },
   {
     title: "KPop Dance Team's Website",
 
     images: [KDT],
-    description: `Served as Digital Producer and lead developer for KDT @ SUO's public-facing website 
-    across multiple iterations, now in its fourth major version. Architected and built 
-    a custom CMS that empowers non-technical executives to independently manage 
-    sponsorships, positions, and site content — significantly reducing reliance on 
-    developer intervention for day-to-day updates.`,
+    summary:
+      'Public site for KDT @ SUO, now on its fourth major version. The execs update it themselves through a CMS I built.',
+    description: `The public site for KDT @ SUO, now on its fourth major version. I was the club's Digital Producer and lead developer.
+
+I built a custom CMS so the execs can update sponsorships, positions and site content without knowing how to code. They need a developer far less for everyday changes now.`,
     link: 'https://kdtsuo.vercel.app',
     github_link: 'https://github.com/kdtsuo/v4',
     stacks: [
-      NextJSLogo,
-      SupabaseLogo,
-      VercelLogo,
-      ShadCNUILogo,
-      TailwindCSSLogo,
-      TypeScriptLogo,
-      PostgreSQLLogo,
+      NextJS,
+      Supabase,
+      Vercel,
+      ShadCNUI,
+      TailwindCSS,
+      TypeScript,
+      PostgreSQL,
     ],
   },
   {
     title: 'next-shadcn-supabase-starter',
     images: [NSSS],
-    description: `An open-source full-stack starter template designed to eliminate repetitive 
-      boilerplate when starting new web projects. Ships with enterprise-grade 
-      authentication via Supabase Auth, email verification, protected routes, and 
-      middleware proxy out of the box. Built around Next.js 15 App Router with 
-      API versioning and a modular architecture, so teams can move fast without 
-      sacrificing scalability or security. Recently used for Tseng Photo's website.`,
+    summary:
+      'Open-source Next.js and Supabase starter with login, email verification and protected routes already set up.',
+    description: `An open-source starter for full-stack web projects, made so I can skip the setup I kept repeating. Supabase Auth, email verification, protected routes and the middleware proxy work out of the box.
+
+It's built on the Next.js 15 App Router, with a versioned API and a modular structure. I used it for Tseng Photo's site.`,
     link: 'https://template.rinm.dev',
     github_link: 'https://github.com/rinmeng/next-shadcn-supabase-starter',
     stacks: [
-      NextJSLogo,
-      SupabaseLogo,
-      VercelLogo,
-      ShadCNUILogo,
-      TailwindCSSLogo,
-      TypeScriptLogo,
-      PostgreSQLLogo,
+      NextJS,
+      Supabase,
+      Vercel,
+      ShadCNUI,
+      TailwindCSS,
+      TypeScript,
+      PostgreSQL,
     ],
   },
   {
     title: 'Personal Website',
     images: [RM],
     stacks: [
-      NextJSLogo,
-      SupabaseLogo,
-      VercelLogo,
-      ShadCNUILogo,
-      TailwindCSSLogo,
-      TypeScriptLogo,
-      PostgreSQLLogo,
+      NextJS,
+      Supabase,
+      Vercel,
+      ShadCNUI,
+      TailwindCSS,
+      TypeScript,
+      PostgreSQL,
     ],
-    description: `A living record of my growth as a developer, rebuilt from the ground up across 
-      five distinct iterations — from plain HTML/CSS to a full Next.js + TypeScript + 
-      shadcn/ui stack. Each version reflects the tools and patterns I was learning at 
-      the time, making the site itself a portfolio of my evolution as an engineer.`,
+    summary:
+      'This site. Five versions so far, each built from scratch, starting with plain HTML and CSS.',
+    description: `This site has had five versions, each built from scratch. The first was plain HTML and CSS; this one is Next.js, TypeScript and shadcn/ui. Each version used whatever I was learning at the time, so you can see how I've changed as a developer.`,
     link: 'https://rinmeng.vercel.app',
     github_link: 'https://github.com/rinmeng/v4-rinmeng',
   },
@@ -143,58 +173,55 @@ export const projects: ProjectFragmentProps[] = [
     title: 'CTMS',
     images: [CTMS],
     stacks: [
-      HTML5Logo,
-      CSS3Logo,
-      ViteLogo,
-      ReactLogo,
-      JavaScriptLogo,
-      NodeJSLogo,
-      ExpressLogo,
-      PostgreSQLLogo,
-      GitLogo,
-      GitHubLogo,
-      DockerLogo,
+      HTML5,
+      CSS3,
+      Vite,
+      React,
+      JavaScript,
+      NodeJS,
+      Express,
+      PostgreSQL,
+      Git,
+      GitHub,
+      Docker,
     ],
-    description: `
-    A role-based task management system built collaboratively for a course project, 
-    where I took on the dual responsibility of Scrum Master and sole full-stack 
-    developer. Marked my first deep exposure to RESTful API design and full-stack 
-    architecture, bridging a React frontend with a Node.js/Express backend and 
-    PostgreSQL database — all containerized with Docker.
-    `,
+    summary:
+      'Task management system with user roles, built for a course. I was Scrum Master and the only full-stack developer.',
+    description: `A task management system with role-based access, built with a team for a course project. I was the Scrum Master and the only full-stack developer.
+
+It was my first real look at REST APIs and full-stack architecture: a React frontend, a Node.js and Express backend, and PostgreSQL, all running in Docker.`,
     github_link: 'https://github.com/rinmeng/NodeNinjas',
   },
   {
     title: "SEACSUO's Website",
 
     images: [SEAC],
-    description: `
-    Led the design and development of a production-ready website for the South East 
-    Asian Club (SEAC) at UBC Okanagan. Beyond building the public-facing site, I 
-    developed a custom CMS that lets club executives self-manage events, merchandise, 
-    and announcements — removing the bottleneck of requiring a developer for routine 
-    content updates.
-      `,
+    summary:
+      'Site for the South East Asian Club at UBC Okanagan, with a CMS for events, merch and announcements.',
+    description: `The website for the South East Asian Club (SEAC) at UBC Okanagan. I led the design and development.
+
+It has a public site and a custom CMS I built, where the execs manage events, merchandise and announcements, so routine updates don't have to wait for a developer.`,
     link: 'https://seacsuo.vercel.app',
     github_link: 'https://github.com/seacsuo/v2',
     stacks: [
-      NextJSLogo,
-      SupabaseLogo,
-      VercelLogo,
-      ShadCNUILogo,
-      TailwindCSSLogo,
-      TypeScriptLogo,
-      PostgreSQLLogo,
+      NextJS,
+      Supabase,
+      Vercel,
+      ShadCNUI,
+      TailwindCSS,
+      TypeScript,
+      PostgreSQL,
     ],
   },
   {
     title: '3 Big Booms',
     images: [COSC416],
-    stacks: [UnityLogo, CSharpLogo],
-    description: `A retro-style game developed in Unity for a course Game Jam under a "twist" theme. 
-      Our team reimagined the classic Bomberman formula as a 2D platformer, and I owned 
-      the core gameplay systems — designing and implementing the power-up mechanics, 
-      enemy AI behavior, and weapon interactions. Published on itch.io.`,
+    stacks: [Unity, CSharp],
+    summary:
+      'Bomberman as a 2D platformer, made in Unity for a Game Jam. I did the power-ups, enemy AI and weapons.',
+    description: `A retro-style Unity game made for a course Game Jam with the theme "twist". Our team's twist was turning Bomberman into a 2D platformer.
+
+I designed and built the core gameplay: power-ups, enemy AI and how the weapons interact. It's published on itch.io.`,
     link: 'https://stewdio.itch.io/3-big-booms',
     github_link: 'https://github.com/eagno/cosc416-Project',
   },
@@ -202,23 +229,23 @@ export const projects: ProjectFragmentProps[] = [
     title: 'PHIL331 Project DCE Surveys',
     images: [PHIL331],
     stacks: [
-      HTML5Logo,
-      CSS3Logo,
-      JavaScriptLogo,
-      NodeJSLogo,
-      ViteLogo,
-      ReactLogo,
-      TailwindCSSLogo,
-      ShadCNUILogo,
-      VercelLogo,
-      SupabaseLogo,
-      PostgreSQLLogo,
+      HTML5,
+      CSS3,
+      JavaScript,
+      NodeJS,
+      Vite,
+      React,
+      TailwindCSS,
+      ShadCNUI,
+      Vercel,
+      Supabase,
+      PostgreSQL,
     ],
-    description: `Built a fully functional survey platform for a Philosophy course research project, 
-        responsible for the entire development lifecycle. Focused on delivering an 
-        intuitive survey experience for participants while ensuring clean data capture 
-        in Supabase. Deepened my understanding of PostgreSQL Row-Level Security policies 
-        and data visualization with shadcn/ui charts.`,
+    summary:
+      'Survey platform for a Philosophy research project. I built the whole thing.',
+    description: `A survey platform for a research project in my Philosophy course. I built the whole thing, start to finish.
+
+I wanted the surveys to be easy to take and the data to land cleanly in Supabase. I learned a lot about PostgreSQL Row-Level Security along the way, and about charting data with shadcn/ui.`,
     link: 'https://phil331.vercel.app',
     github_link: 'https://github.com/rinmeng/phil331',
   },
@@ -227,31 +254,31 @@ export const projects: ProjectFragmentProps[] = [
     title: 'PC8TH',
     images: [PC8TH],
     stacks: [
-      HTML5Logo,
-      CSS3Logo,
-      TailwindCSSLogo,
-      NodeJSLogo,
-      JavaScriptLogo,
-      ExpressLogo,
-      MySQLLogo,
-      DockerLogo,
+      HTML5,
+      CSS3,
+      TailwindCSS,
+      NodeJS,
+      JavaScript,
+      Express,
+      MySQL,
+      Docker,
     ],
-    description: `A full-featured PC parts e-commerce platform built with a partner as an 
-      introduction to backend development. Implemented product listings, cart 
-      functionality, and a MySQL database layer through a Node.js/Express API — 
-      all containerized with Docker. The project received an honorable mention 
-      from the course professor for its execution and depth.`,
+    summary:
+      'Online store for PC parts, and my introduction to backend work. It got an honorable mention from the professor.',
+    description: `An online store for PC parts, built with a partner as an introduction to backend development. It has product listings, a cart, and a MySQL database behind a Node.js and Express API, all in Docker.
+
+The course professor gave it an honorable mention for its execution and depth.`,
     github_link: 'https://github.com/rinmeng/pc8th',
   },
   {
     title: 'hikelowna',
     images: [HIKELOWNA],
-    stacks: [JavaLogo, AndroidStudioLogo, FirebaseLogo],
-    description: `A hiking trail management app for the Kelowna area, developed as a team for 
-        an Android development course. My first foray into mobile development, where 
-        I learned how to build and structure Android applications in Java, integrate 
-        real-time data with Firebase, and collaborate effectively on a shared codebase 
-        for a platform entirely new to me.`,
+    stacks: [Java, AndroidStudio, Firebase],
+    summary:
+      'Android app for hiking trails around Kelowna, built with a team in Java and Firebase.',
+    description: `An Android app for managing hiking trails around Kelowna, built with a team for an Android course. It was my first mobile project.
+
+I learned how to structure an Android app in Java, sync real-time data with Firebase, and share a codebase with a team on a platform I'd never used.`,
     github_link: 'https://github.com/rinmeng/hikelowna',
   },
 ]

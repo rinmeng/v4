@@ -260,9 +260,7 @@ export default function Contacts() {
 
             {/* Socials panel */}
             <div className='lg:w-72 px-6 py-8 border-t lg:border-t-0 border-dashed'>
-              <h2 className='text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-4'>
-                Socials
-              </h2>
+              <h2 className='font-heading text-xl font-bold mb-4'>Socials</h2>
               <div className='flex flex-col gap-2'>
                 {socialLinks.map((link, index) => (
                   <a
