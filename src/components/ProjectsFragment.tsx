@@ -26,21 +26,16 @@ import {
 import React, { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { cn } from '@/lib/utils'
 import { projects, ProjectFragmentProps } from '@/lib/project'
 import { PhotoCarousel } from '@/components/PhotoCarousel'
 
 const ProjectCard: React.FC<
   ProjectFragmentProps & { onMoreInfo: () => void; eager?: boolean }
-> = ({ title, images, description, link, stacks, onMoreInfo, eager }) => {
+> = ({ title, images, summary, link, stacks, onMoreInfo, eager }) => {
   const maxVisibleStacks = 4
   const visibleStacks = stacks?.slice(0, maxVisibleStacks) || []
   const remainingCount = stacks ? stacks.length - maxVisibleStacks : 0
-
-  // Truncate description to approximately 3 lines (about 150 characters)
-  const truncatedDescription =
-    description.length > 150
-      ? description.substring(0, 150).trim() + '...'
-      : description
 
   return (
     <Card className='flex flex-col h-full gap-0'>
@@ -57,20 +52,19 @@ const ProjectCard: React.FC<
           />
         </AspectRatio>
 
-        <CardTitle className='text-2xl font-extralight mb-3'>{title}</CardTitle>
+        <CardTitle className='text-2xl font-extrabold mb-3'>{title}</CardTitle>
 
-        <p className='text-sm text-muted-foreground mb-4 line-clamp-3'>
-          {truncatedDescription}
-        </p>
+        <p className='text-sm text-muted-foreground mb-4'>{summary}</p>
 
         {stacks && stacks.length > 0 && (
-          <div className='flex items-center flex-wrap gap-2 mb-4 not-dark:invert-100 dark:invert-0'>
-            {visibleStacks.map((stack, index) => (
+          <div className='flex items-center flex-wrap gap-2 mb-4'>
+            {visibleStacks.map((stack) => (
               <Image
-                key={`${stack}-${index}`}
-                className='w-5 h-5'
-                src={stack}
-                alt={`Stack ${index}`}
+                key={stack.name}
+                className={cn('w-5 h-5', stack.mono && 'not-dark:invert')}
+                src={stack.logo}
+                alt={stack.name}
+                title={stack.name}
                 width={20}
                 height={20}
               />
@@ -84,7 +78,7 @@ const ProjectCard: React.FC<
         )}
       </CardContent>
 
-      <CardFooter className='flex justify-center items-center gap-2'>
+      <CardFooter className='mt-auto flex justify-center items-center gap-2'>
         <Button className='flex-1' variant='secondary' onClick={onMoreInfo}>
           <Info />
           More info
@@ -119,7 +113,7 @@ const ProjectsFragment: React.FC<{ limitDisplay?: boolean }> = ({
         <div className='flex w-full flex-col items-center justify-start h-auto'>
           <Card className='w-full border-t-0 border-x-0 border-b-0 ring-0 rounded-none shadow-none bg-transparent'>
             <CardHeader>
-              <CardTitle className='text-4xl md:text-6xl font-extralight'>
+              <CardTitle className='text-4xl md:text-6xl font-extrabold'>
                 Portfolio
               </CardTitle>
               <CardDescription className='text-sm md:text-base'>
@@ -144,7 +138,7 @@ const ProjectsFragment: React.FC<{ limitDisplay?: boolean }> = ({
                 <div className='flex justify-center pt-8'>
                   <Link href='/portfolio'>
                     <Button size='lg' variant='outline' className='group'>
-                      See More
+                      See all projects
                       <ArrowRight />
                     </Button>
                   </Link>
@@ -163,7 +157,7 @@ const ProjectsFragment: React.FC<{ limitDisplay?: boolean }> = ({
           {selectedProject && (
             <>
               <DialogHeader className='border-b px-6 py-4 pr-14'>
-                <DialogTitle className='text-3xl font-extralight'>
+                <DialogTitle className='text-3xl font-extrabold'>
                   {selectedProject.title}
                 </DialogTitle>
               </DialogHeader>
@@ -186,7 +180,7 @@ const ProjectsFragment: React.FC<{ limitDisplay?: boolean }> = ({
                     <div className='relative aspect-video w-full'>
                       <Image
                         src={selectedProject.images[0]}
-                        alt={`Image 1`}
+                        alt={selectedProject.title}
                         fill
                         className='rounded-md object-contain'
                       />
@@ -197,15 +191,19 @@ const ProjectsFragment: React.FC<{ limitDisplay?: boolean }> = ({
                     selectedProject.stacks.length > 0 && (
                       <div>
                         <div className='text-sm font-medium mb-2 text-foreground'>
-                          Skills Gained & Used
+                          Built with
                         </div>
-                        <div className='flex items-center flex-wrap gap-2 not-dark:invert-100 dark:invert-0'>
-                          {selectedProject.stacks.map((stack, index) => (
+                        <div className='flex items-center flex-wrap gap-2'>
+                          {selectedProject.stacks.map((stack) => (
                             <Image
-                              key={`${stack}-${index}`}
-                              className='w-6 h-6'
-                              src={stack}
-                              alt={`Stack ${index}`}
+                              key={stack.name}
+                              className={cn(
+                                'w-6 h-6',
+                                stack.mono && 'not-dark:invert'
+                              )}
+                              src={stack.logo}
+                              alt={stack.name}
+                              title={stack.name}
                               width={24}
                               height={24}
                             />
@@ -214,7 +212,7 @@ const ProjectsFragment: React.FC<{ limitDisplay?: boolean }> = ({
                       </div>
                     )}
 
-                  <div className='text-base leading-relaxed text-foreground'>
+                  <div className='max-w-prose whitespace-pre-line text-base leading-relaxed text-foreground'>
                     {selectedProject.description}
                   </div>
                 </div>

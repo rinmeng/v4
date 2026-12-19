@@ -39,7 +39,9 @@ function SuccessMessage({ onReset }: { onReset: () => void }) {
   return (
     <div className='flex flex-col justify-center items-center gap-6 py-16 text-center'>
       <SendHorizonal className='w-12 h-12 text-primary' />
-      <h2 className='text-3xl font-extralight'>Message received.</h2>
+      <h2 className='font-heading text-3xl font-extrabold'>
+        Message received.
+      </h2>
       <p className='text-muted-foreground'>
         Thank you for reaching out. I&apos;ll be in touch with you shortly.
       </p>
@@ -134,7 +136,7 @@ export default function Contacts() {
       <div className='container mx-auto border-x flex-1'>
         <Card className='w-full h-full ring-0 rounded-none shadow-none bg-transparent gap-0 pb-0'>
           <CardHeader className='pb-6'>
-            <CardTitle className='text-4xl md:text-6xl font-extralight'>
+            <CardTitle className='text-4xl md:text-6xl font-extrabold'>
               Get in touch
             </CardTitle>
             <CardDescription className='text-sm md:text-base'>
@@ -258,9 +260,7 @@ export default function Contacts() {
 
             {/* Socials panel */}
             <div className='lg:w-72 px-6 py-8 border-t lg:border-t-0 border-dashed'>
-              <h2 className='text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-4'>
-                Socials
-              </h2>
+              <h2 className='font-heading text-xl font-bold mb-4'>Socials</h2>
               <div className='flex flex-col gap-2'>
                 {socialLinks.map((link, index) => (
                   <a
@@ -277,7 +277,7 @@ export default function Contacts() {
                           width={32}
                           className='dark:invert not-dark:invert-0 shrink-0'
                         />
-                        <span className='text-base font-extralight text-secondary'>
+                        <span className='text-base font-medium text-secondary'>
                           {link.title}
                         </span>
                       </CardContent>

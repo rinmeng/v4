@@ -16,7 +16,12 @@ import { Separator } from '@/components/ui/separator'
 import Tools from '@/components/Tools'
 import Footer from '@/components/Footer'
 import ProjectsFragment from '@/components/ProjectsFragment'
-import { AnimatePresence, motion, type Variants } from 'motion/react'
+import {
+  AnimatePresence,
+  motion,
+  MotionConfig,
+  type Variants,
+} from 'motion/react'
 
 // Animation configuration - adjust these to control timing
 const CONFIG = {
@@ -89,7 +94,7 @@ const AnimatedText: React.FC = () => {
   }
 
   return (
-    <div className='font-extralight min-w-full px-2 md:px-6 py-2 h-24 md:h-20 xl:h-28 flex items-center overflow-y-clip overflow-x-visible'>
+    <div className='font-extrabold min-w-full px-2 md:px-6 py-2 h-24 md:h-20 xl:h-28 flex items-center overflow-y-clip overflow-x-visible'>
       <span className='sr-only'>{currentText}</span>
       <AnimatePresence mode='wait'>
         <motion.div
@@ -144,8 +149,7 @@ const Home: React.FC = () => {
         >
           <Card
             className='flex flex-col justify-center backdrop-blur-md gap-4 md:gap-6
-          bg-white/30 dark:bg-black/30 border border-white/20
-           dark:border-white/10 shadow-lg mx-4 max-w-[calc(100vw-2rem)] min-w-0'
+          bg-background/85 dark:bg-background/30 border shadow-lg mx-4 max-w-[calc(100vw-2rem)] min-w-0 xl:min-w-4xl'
           >
             <CardContent>
               <CardHeader>
@@ -153,8 +157,10 @@ const Home: React.FC = () => {
                   <div className='text-xl md:text-3xl font-bold'>
                     hi! i&apos;m <span>rin</span> and i like{' '}
                   </div>
-                  <div className='text-3xl md:text-4xl xl:text-6xl font-bold text-center w-full font-heading'>
-                    <AnimatedText />
+                  <div className='text-2xl sm:text-3xl md:text-4xl xl:text-5xl font-bold text-center w-full font-heading'>
+                    <MotionConfig reducedMotion='user'>
+                      <AnimatedText />
+                    </MotionConfig>
                   </div>
                 </div>
               </CardHeader>
@@ -181,7 +187,7 @@ const Home: React.FC = () => {
                 className='w-full sm:w-auto'
               >
                 <Button
-                  variant='default'
+                  variant='outline'
                   size='lg'
                   className='h-auto min-h-10 w-full py-2 text-center whitespace-normal sm:w-auto'
                 >
@@ -209,7 +215,7 @@ const Home: React.FC = () => {
         <Card className='relative gap-0 border-none shadow-none py-0'>
           <CardHeader className='gap-0 px-0 w-full'>
             <CardTitle
-              className='absolute w-screen mx-0 text-4xl md:text-6xl px-0 text-center font-extralight
+              className='absolute w-screen mx-0 text-4xl md:text-6xl px-0 text-center font-extrabold
               bg-linear-to-b from-background from-10% via-background/50 via-80% to-transparent to-100% py-20'
             >
               Here&apos;s what I use.
