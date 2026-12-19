@@ -3,7 +3,7 @@ export default function RmMark({ className }: { className?: string }) {
   return (
     <svg viewBox='0 0 844 440' role='img' aria-label='RM' className={className}>
       <g transform='translate(163.54 0) skewX(-20.39)'>
-        <path className='fill-black dark:fill-accent' d='M0 0H342V440H0Z' />
+        <path className='fill-black' d='M0 0H342V440H0Z' />
         <path className='fill-primary' d='M340 0H680V440H340Z' />
         <path
           className='fill-white'
