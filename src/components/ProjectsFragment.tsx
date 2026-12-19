@@ -57,7 +57,7 @@ const ProjectCard: React.FC<
           />
         </AspectRatio>
 
-        <CardTitle className='text-2xl font-extralight mb-3'>{title}</CardTitle>
+        <CardTitle className='text-2xl font-extrabold mb-3'>{title}</CardTitle>
 
         <p className='text-sm text-muted-foreground mb-4 line-clamp-3'>
           {truncatedDescription}
@@ -119,7 +119,7 @@ const ProjectsFragment: React.FC<{ limitDisplay?: boolean }> = ({
         <div className='flex w-full flex-col items-center justify-start h-auto'>
           <Card className='w-full border-t-0 border-x-0 border-b-0 ring-0 rounded-none shadow-none bg-transparent'>
             <CardHeader>
-              <CardTitle className='text-4xl md:text-6xl font-extralight'>
+              <CardTitle className='text-4xl md:text-6xl font-extrabold'>
                 Portfolio
               </CardTitle>
               <CardDescription className='text-sm md:text-base'>
@@ -163,7 +163,7 @@ const ProjectsFragment: React.FC<{ limitDisplay?: boolean }> = ({
           {selectedProject && (
             <>
               <DialogHeader className='border-b px-6 py-4 pr-14'>
-                <DialogTitle className='text-3xl font-extralight'>
+                <DialogTitle className='text-3xl font-extrabold'>
                   {selectedProject.title}
                 </DialogTitle>
               </DialogHeader>

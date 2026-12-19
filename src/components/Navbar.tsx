@@ -69,7 +69,7 @@ export default function Navbar() {
   return (
     <div>
       <div className='fixed left-1/2 top-0 z-50 mt-4 md:mt-7 w-11/12 max-w-7xl -translate-x-1/2'>
-        <div className='w-full rounded-full border bg-background/80 backdrop-blur-md shadow-sm'>
+        <div className='w-full rounded-4xl border bg-background/80 backdrop-blur-md shadow-sm'>
           <div className='w-full flex justify-between items-center py-4 px-2 lg:px-4'>
             {/* Logo */}
             <Link href='/'>
